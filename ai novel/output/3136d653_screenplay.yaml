@@ -1,0 +1,742 @@
+# ===========================================
+# AI 生成话剧台本 - 由小说自动转换
+# 本文件符合 schema.yaml 定义的话剧台本格式
+# 可自由编辑修改以打磨最终剧本
+# ===========================================
+
+screenplay:
+  metadata:
+    title: 祥林嫂之死
+    author: 鲁迅
+    genre: 悲剧
+    logline: 一个被封建礼教压迫的妇女，在一次次命运打击中走向毁灭，最终在祝福之夜孤独死去。
+    theme: 封建礼教对底层妇女的摧残与社会的冷漠。
+    tone: 沉重、悲凉
+    time_setting: 20世纪初，中国农历年底至次年
+    place_setting: 鲁镇，鲁四老爷家及周边
+    total_chapters_adapted: 3
+  characters:
+  - name: 祥林嫂
+    age: 四十上下
+    gender: 女
+    occupation: 女工、乞丐
+    personality: 勤劳安分、命运悲惨、精神麻木
+    description: 一个饱受封建礼教压迫的农村妇女，头发全白，脸色黄黑，眼珠间或一轮，最终沦为乞丐
+    role: 主角
+    relationships:
+    - 鲁四老爷家的女工
+    - 卫老婆子的邻居
+    - 贺老六的妻子
+  - name: 我
+    age: 中年
+    gender: 男
+    occupation: 读书人、外出谋生者
+    personality: 同情心有余、行动力不足、软弱犹豫
+    description: 鲁四老爷的本家侄子，一个受过新式教育的知识分子，对祥林嫂的遭遇感到同情却无力相助
+    role: 配角
+    relationships:
+    - 鲁四老爷的侄子
+    - 祥林嫂的对话者
+  - name: 鲁四老爷
+    age: 老年
+    gender: 男
+    occupation: 乡绅、监生
+    personality: 保守迂腐、重礼教、冷漠
+    description: 讲理学的老监生，鲁镇的地主，对祥林嫂的死亡漠不关心，只在乎祝福的忌讳
+    role: 配角
+    relationships:
+    - 我的四叔
+    - 祥林嫂的雇主
+  - name: 四婶
+    age: 中年
+    gender: 女
+    occupation: 家庭主妇
+    personality: 精明能干、略有同情心但受礼教束缚
+    description: 鲁四老爷的妻子，负责家务，对祥林嫂的遭遇偶有感叹，但更多是实用主义的考虑
+    role: 配角
+    relationships:
+    - 鲁四老爷的妻子
+    - 祥林嫂的女主人
+  - name: 卫老婆子
+    age: 老年
+    gender: 女
+    occupation: 中人（媒婆、介绍人）
+    personality: 圆滑世故、多嘴多舌、热心肠
+    description: 祥林嫂的介绍人和同乡，常在鲁镇和卫家山之间走动，讲述祥林嫂的故事
+    role: 配角
+    relationships:
+    - 祥林嫂的邻居和介绍人
+    - 鲁四老爷家的熟人
+  - name: 短工
+    age: 中年
+    gender: 男
+    occupation: 短工
+    personality: 淡漠、麻木
+    description: 鲁四老爷家的短工，对祥林嫂的死漠不关心，简单回答提问
+    role: 龙套
+    relationships:
+    - 鲁四老爷家的仆人
+  - name: 祥林嫂的婆婆
+    age: 老年
+    gender: 女
+    occupation: 农妇
+    personality: 精明强悍、自私势利
+    description: 祥林嫂的婆婆，为给小儿子娶妻而强行将祥林嫂嫁到深山
+    role: 龙套
+    relationships:
+    - 祥林嫂的婆婆
+  - name: 贺老六
+    age: 青年
+    gender: 男
+    occupation: 山民
+    personality: 无详细描写
+    description: 祥林嫂被迫改嫁的丈夫，早逝，留下一个孩子
+    role: 龙套
+    relationships:
+    - 祥林嫂的第二任丈夫
+  acts:
+  - act_number: 1
+    title: 第1幕
+    scenes:
+    - scene_number: 1
+      source_chapter: 鲁迅《祝福》全文
+      location: 鲁镇鲁四老爷家书房
+      interior_exterior: 内景
+      time: 旧历年底傍晚
+      time_note: ''
+      setting: 书房内，墙上挂着朱拓的大'寿'字，一边对联已脱落，另一边写着'事理通达心气和平'。案头放着《康熙字典》《近思录集注》《四书衬》。窗外天色阴暗，雪花飞舞，隐约传来爆竹声。
+      characters_present:
+      - 我
+      - 鲁四老爷
+      events:
+      - type: action
+        actions:
+        - 鲁四老爷与'我'从门外走进书房，鲁四老爷脱下外衣，抖落身上的雪花
+        - 鲁四老爷示意'我'坐下，自己也在太师椅上落座
+        - 窗外传来一阵震耳的爆竹声
+      - type: dialogue
+        character: 鲁四老爷
+        line: 回来了？路上可还顺利？
+        parenthetical: 淡淡地，一边整理衣袖
+      - type: dialogue
+        character: 我
+        line: 托四叔的福，一路还算平安。四叔身子骨倒还硬朗。
+        parenthetical: 恭敬地
+      - type: dialogue
+        character: 鲁四老爷
+        line: 嗯，你倒是胖了些。
+        parenthetical: 上下打量
+      - type: dialogue
+        character: 我
+        line: 在外头吃得好，也少操心。
+        parenthetical: 微笑
+      - type: dialogue
+        character: 鲁四老爷
+        line: 哼，少操心？如今那些新党，整日里胡闹，闹得天下不安生！
+        parenthetical: 突然提高声调，面露怒色
+      - type: action
+        actions:
+        - 我尴尬地低头不语
+        - 鲁四老爷见我不接话，哼了一声，起身走到窗前，望着窗外飞雪
+      - type: dialogue
+        character: 鲁四老爷
+        line: 你且歇着吧。明日就是祝福，家里忙着，我就不陪你了。
+        parenthetical: 头也不回
+      - type: action
+        actions:
+        - 鲁四老爷转身走出书房
+        - 我独自留在书房，叹了口气，走到案前随意翻书
+      generation_notes:
+      - 将原文叙述性对话转化为舞台对白
+      - 加入具体动作描写增强舞台感
+    - scene_number: 2
+      source_chapter: 鲁迅《祝福》全文
+      location: 鲁镇河边
+      interior_exterior: 外景
+      time: 第二天下午，雪天
+      time_note: 倒叙：'我'回忆昨日遇见祥林嫂的情景
+      setting: 鲁镇河边，天色阴沉，雪花飘落。河岸边的枯柳在寒风中摇曳。远处隐约可见几间破败的茅屋。
+      characters_present:
+      - 我
+      - 祥林嫂
+      events:
+      - type: action
+        actions:
+        - 我裹紧棉袍，从镇东头走出来，沿着河边小路走
+        - 迎面一个佝偻的身影缓缓走来——祥林嫂头发全白，脸色黄黑，眼珠间或一轮，一手提着破竹篮，一手拄着开裂的竹竿
+        - 祥林嫂看到我，停住脚步，用空洞的眼睛盯着我
+        - 我也站住，准备掏钱
+      - type: dialogue
+        character: 祥林嫂
+        line: 你回来了？
+        parenthetical: 声音沙哑，缓慢
+      - type: dialogue
+        character: 我
+        line: 是的。
+        parenthetical: 有些意外
+      - type: dialogue
+        character: 祥林嫂
+        line: 这正好。你是识字的，又是出门人，见识得多。我正要问你一件事——
+        parenthetical: 那没有精采的眼睛忽然发光了，走近两步
+      - type: dialogue
+        character: 我
+        line: 什么事？
+        parenthetical: 诧异
+      - type: dialogue
+        character: 祥林嫂
+        line: 就是——
+        parenthetical: 放低了声音，极秘密似的
+      - type: dialogue
+        character: 祥林嫂
+        line: 一个人死了之后，究竟有没有魂灵的？
+        parenthetical: 切切地
+      - type: action
+        actions:
+        - 我浑身一震，背上像遭了芒刺一般
+        - 我低头避开祥林嫂的目光，踌躇片刻
+      - type: dialogue
+        character: 我
+        line: 也许有罢，——我想。
+        parenthetical: 吞吞吐吐地
+      - type: dialogue
+        character: 祥林嫂
+        line: 那么，也就有地狱了？
+        parenthetical: 紧盯着我
+      - type: dialogue
+        character: 我
+        line: 阿！地狱？
+        parenthetical: 吃惊
+      - type: dialogue
+        character: 我
+        line: 论理，就该也有。——然而也未必，……谁来管这等事……。
+        parenthetical: 支吾着
+      - type: dialogue
+        character: 祥林嫂
+        line: 那么，死掉的一家的人，都能见面的？
+        parenthetical: 声音颤抖
+      - type: dialogue
+        character: 我
+        line: 唉唉，见面不见面呢？……
+        parenthetical: 更加慌乱
+      - type: dialogue
+        character: 我
+        line: 那是，……实在，我说不清……。其实，究竟有没有魂灵，我也说不清。
+        parenthetical: 胆怯起来，语速加快
+      - type: action
+        actions:
+        - 我乘她不再紧接的问，迈开步便走，匆匆地逃开
+        - 祥林嫂站在原地，望着我远去的背影，眼神又变得空洞
+      generation_notes:
+      - 将原文第一人称叙述转化为舞台场景
+      - 将心理描写转化为动作和对话语气
+    - scene_number: 3
+      source_chapter: 鲁迅《祝福》全文
+      location: 鲁四老爷家书房
+      interior_exterior: 内景
+      time: 第二天傍晚，雪夜
+      time_note: ''
+      setting: 同第一场。窗外雪越下越大，屋内烛火摇曳。书桌上散乱地放着几本书。
+      characters_present:
+      - 我
+      events:
+      - type: action
+        actions:
+        - 我在书房里来回踱步，神情不安
+        - 停下脚步，望着窗外纷飞的大雪，长叹一口气
+        - 走到书桌前坐下，又站起来
+      - type: dialogue
+        character: 我
+        line: 我这答话怕于她有些危险……她大约因为在别人的祝福时候，感到自身的寂寞了。
+        parenthetical: 自言自语，眉头紧锁
+      - type: dialogue
+        character: 我
+        line: 然而……我明明说过'说不清'，已经推翻了答话的全局。即使发生什么事，于我也毫无关系了。
+        parenthetical: 自我安慰地，但语气并不坚定
+      - type: action
+        actions:
+        - 我坐回椅子上，双手抱头
+        - 片刻后，猛地站起来
+      - type: dialogue
+        character: 我
+        line: 不如走罢，明天进城去。福兴楼的清炖鱼翅，一元一大盘，倒是不错的。
+        parenthetical: 故作轻松，但声音里带着烦躁
+      - type: action
+        actions:
+        - 我拿起一本书，又放下，最终走到窗前，望着漆黑的雪夜
+        - 远处又传来几声零星的爆竹声
+      generation_notes:
+      - 将原文心理描写转化为独白和动作
+      - 保留了原文中'说不清'的关键台词
+    - scene_number: 4
+      source_chapter: 鲁迅《祝福》全文
+      location: 鲁四老爷家厨房
+      interior_exterior: 内景
+      time: 祝福日清晨
+      time_note: ''
+      setting: 厨房里热气腾腾，灶台上摆着煮熟的鸡、鹅、猪肉，上面横七竖八地插着筷子。四婶正指挥女工忙碌。
+      characters_present:
+      - 四婶
+      - 短工
+      events:
+      - type: action
+        actions:
+        - 四婶正仔细检查福礼，短工匆匆从外面跑进来
+      - type: dialogue
+        character: 短工
+        line: 太太！太太！祥林嫂……祥林嫂死了！
+        parenthetical: 气喘吁吁
+      - type: action
+        actions:
+        - 四婶手里的筷子啪地掉在地上
+      - type: dialogue
+        character: 四婶
+        line: 什么？什么时候的事？
+        parenthetical: 吃惊
+      - type: dialogue
+        character: 短工
+        line: 今天早上发现的，就在河边那间破庙里，冻死的。
+        parenthetical: 平静地
+      - type: dialogue
+        character: 四婶
+        line: 阿弥陀佛！这大年下的……
+        parenthetical: 双手合十，随即又皱眉
+      - type: dialogue
+        character: 四婶
+        line: 老爷知道了吗？
+        parenthetical: 压低声音
+      - type: dialogue
+        character: 短工
+        line: 还不知道。
+        parenthetical: 摇头
+      - type: dialogue
+        character: 四婶
+        line: 先别声张！等祝福过了再说。这当口，忌讳！
+        parenthetical: 严厉地
+      - type: action
+        actions:
+        - 四婶弯腰捡起筷子，在围裙上擦了擦，继续整理福礼
+        - 短工应了一声，退下
+      generation_notes:
+      - 将原文中短工转述的祥林嫂死亡事件转化为独立场景
+      - 突出四婶'忌讳'的冷漠态度
+  - act_number: 2
+    title: 第2幕
+    scenes:
+    - scene_number: 1
+      source_chapter: 鲁迅《祝福》全文
+      location: 鲁四老爷家堂屋
+      interior_exterior: 内景
+      time: 祝福日五更天
+      time_note: ''
+      setting: 堂屋里灯火通明，供桌上摆满福礼，香烛高烧。鲁四老爷穿着新衣，神情肃穆。门外传来稀疏的爆竹声。
+      characters_present:
+      - 鲁四老爷
+      - 四婶
+      - 我
+      - 短工
+      events:
+      - type: action
+        actions:
+        - 鲁四老爷整理衣冠，走到供桌前点燃香烛
+        - 四婶恭敬地站在一旁
+        - 我站在角落，神情复杂
+        - 短工匆匆进来，在鲁四老爷耳边低语几句
+      - type: action
+        actions:
+        - 鲁四老爷眉头一皱，挥了挥手
+      - type: dialogue
+        character: 鲁四老爷
+        line: 不早不迟，偏偏要在这时候，——这就可见是一个谬种！
+        parenthetical: 冷冷地，声音不大，但堂屋里的人都听见了
+      - type: action
+        actions:
+        - 我身体微微一震
+        - 四婶低头不语
+        - 鲁四老爷不再理会，开始焚香跪拜
+      - type: action
+        actions:
+        - 我默默转身，走向门口
+        - 门外，雪花依然在飘，爆竹声此起彼伏
+      generation_notes:
+      - 将原文中鲁四老爷的冷漠评语直接呈现为舞台对白
+      - 用'我'的退场暗示其内心的不安与无力
+    - scene_number: 2
+      source_chapter: 大盘，价廉物美，现在不知增价了否？往日同游的朋友，虽然已经云散，然而鱼翅是不可不吃的，即使只有我一个
+      location: 鲁镇鲁四老爷家内室
+      interior_exterior: 内景
+      time: 傍晚
+      time_note: ''
+      setting: 舞台左侧是一扇木门，右侧摆着一张八仙桌和几把椅子。桌上放着茶壶茶杯。灯光昏暗，窗外透进暮色。墙上有几幅字画，气氛沉闷。
+      characters_present:
+      - 我
+      - 鲁四老爷
+      - 短工
+      events:
+      - type: action
+        actions:
+        - 我站在门边，侧耳倾听内室传来的谈话声。
+        - 鲁四老爷从内室走出，边走边高声说话，语气愤怒。
+      - type: dialogue
+        character: 鲁四老爷
+        line: 不早不迟，偏偏要在这时候——这就可见是一个谬种！
+        parenthetical: 高声地，边走边说
+      - type: action
+        actions:
+        - 我先是诧异，接着不安地望向门外，门外空无一人。
+        - 好容易等到晚饭前，短工提着水壶进来冲茶。我连忙上前。
+      - type: dialogue
+        character: 我
+        line: 刚才，四老爷是和谁生气呢？
+        parenthetical: 低声试探
+      - type: dialogue
+        character: 短工
+        line: 还不是和祥林嫂？
+        parenthetical: 简捷地，头也不抬
+      - type: dialogue
+        character: 我
+        line: 祥林嫂？怎么了？
+        parenthetical: 急切地
+      - type: dialogue
+        character: 短工
+        line: 老了。
+        parenthetical: 淡然
+      - type: dialogue
+        character: 我
+        line: 死了？
+        parenthetical: 心突然紧缩，声音颤抖
+      - type: action
+        actions:
+        - 我脸色大变，但短工始终没有抬头。我定了定神。
+      - type: dialogue
+        character: 我
+        line: 什么时候死的？
+        parenthetical: 努力镇定
+      - type: dialogue
+        character: 短工
+        line: 什么时候？——昨天夜里，或者就是今天罢。——我说不清。
+        parenthetical: 仍不抬头
+      - type: dialogue
+        character: 我
+        line: 怎么死的？
+        parenthetical: 追问
+      - type: dialogue
+        character: 短工
+        line: 怎么死的？——还不是穷死的？
+        parenthetical: 淡然回答，说完便提着水壶出去了
+      - type: action
+        actions:
+        - 我站在原地，心中一阵惊惶，但随即又渐渐轻松。
+        - 晚饭摆出，鲁四老爷俨然入座，脸色严肃。我犹豫着想开口，但看到他忌讳的神色，又忍住了。
+        - 我站起身来，走到鲁四老爷面前。
+      - type: dialogue
+        character: 我
+        line: 四叔，我明天要离开鲁镇，进城去。
+        parenthetical: 语气勉强
+      - type: dialogue
+        character: 鲁四老爷
+        line: 唔。
+        parenthetical: 冷淡地，也不挽留
+      - type: action
+        actions:
+        - 我闷闷地坐下，继续吃饭，气氛压抑。
+      generation_notes:
+      - 将原文中‘我的心突然紧缩’等心理描写转化为动作和表情提示
+      - 将原文长段落拆分为多个对话和动作片段
+    - scene_number: 3
+      source_chapter: 大盘，价廉物美，现在不知增价了否？往日同游的朋友，虽然已经云散，然而鱼翅是不可不吃的，即使只有我一个
+      location: 鲁镇南头茶馆
+      interior_exterior: 内景
+      time: 日
+      time_note: ''
+      setting: 茶馆内几张方桌，板凳散落。茶客稀疏。卫老婆子坐在靠窗的一张桌旁，面前放着一杯茶。我从门外走进来。
+      characters_present:
+      - 我
+      - 卫老婆子
+      events:
+      - type: action
+        actions:
+        - 我走到卫老婆子桌旁坐下。卫老婆子看见我，脸上堆起笑容。
+      - type: dialogue
+        character: 卫老婆子
+        line: 我正要找你，你去年托买的那件衣料，还缺一个花样；昨天我到城里，已经定做了，大约月底可以送来。
+        parenthetical: 高兴地寒暄
+      - type: dialogue
+        character: 我
+        line: 是么？谢谢你。祥林嫂可是怎么死的？——昨天四叔说她‘老了’，是怎么一回事呢？
+        parenthetical: 急切地转入正题
+      - type: dialogue
+        character: 卫老婆子
+        line: 怎么死的？——说起来，又是过年时候……
+        parenthetical: 叹息一声，神色感动
+      - type: action
+        actions:
+        - 卫老婆子端起茶杯喝了一口，开始讲述。我专注地听着。
+      - type: dialogue
+        character: 卫老婆子
+        line: 她是我的本家，比我长一辈，应该称之曰‘四婶’，是一个……唉，总之，她是死了。生前的故事，都在下面了。
+        parenthetical: 语气沉痛
+      - type: action
+        actions:
+        - 灯光渐暗，舞台转换，进入回忆场景。
+      generation_notes:
+      - 将原文中卫老婆子的大段叙述转化为舞台上的讲述和回忆过渡
+      - 用灯光变化提示回忆开始
+    - scene_number: 4
+      source_chapter: 大盘，价廉物美，现在不知增价了否？往日同游的朋友，虽然已经云散，然而鱼翅是不可不吃的，即使只有我一个
+      location: 鲁四老爷家客厅
+      interior_exterior: 内景
+      time: 冬初的白天
+      time_note: 回忆场景（倒叙）
+      setting: 客厅陈设简朴，一张方桌，几把椅子。四婶坐在桌旁做针线活。鲁四老爷坐在一旁看书。门外传来脚步声。
+      characters_present:
+      - 卫老婆子
+      - 祥林嫂
+      - 鲁四老爷
+      - 四婶
+      events:
+      - type: action
+        actions:
+        - 卫老婆子领着祥林嫂走进客厅。祥林嫂头上扎着白头绳，穿乌裙、蓝夹袄、月白背心，脸色青黄，两颊微红，低着头，垂手站着。
+      - type: dialogue
+        character: 卫老婆子
+        line: 四老爷，四婶，这是祥林嫂，我母家的邻舍，死了当家人，所以出来做工了。
+        parenthetical: 笑着介绍
+      - type: action
+        actions:
+        - 鲁四老爷抬起头，看了祥林嫂一眼，皱了皱眉。四婶注意到他的表情。
+      - type: dialogue
+        character: 四婶
+        line: 模样还周正，手脚也壮大。只是——
+        parenthetical: 犹豫地，看向鲁四老爷
+      - type: dialogue
+        character: 鲁四老爷
+        line: 哼。
+        parenthetical: 皱眉，不悦地哼了一声，继续看书
+      - type: action
+        actions:
+        - 四婶略一思索，对卫老婆子点了点头。
+      - type: dialogue
+        character: 四婶
+        line: 留下吧，试工三天。
+        parenthetical: 决定地
+      - type: action
+        actions:
+        - 祥林嫂微微抬头，眼中闪过一丝希望，又迅速低下。卫老婆子笑着道谢。
+      generation_notes:
+      - 将原文中祥林嫂的外貌描写转化为舞台上的服装和动作呈现
+      - 将四叔皱眉的心理转化为具体动作和简短台词
+  - act_number: 3
+    title: 第3幕
+    scenes:
+    - scene_number: 1
+      source_chapter: 大盘，价廉物美，现在不知增价了否？往日同游的朋友，虽然已经云散，然而鱼翅是不可不吃的，即使只有我一个
+      location: 鲁四老爷家厨房及河边（舞台分左右两区）
+      interior_exterior: 内景/外景
+      time: 年底至次年新年
+      time_note: ''
+      setting: 舞台左侧是厨房，灶台、水缸等；右侧是河边，用幕布或道具表示河岸，地上放着一个淘箩和一株菜。灯光明亮，但带有寒意。
+      characters_present:
+      - 祥林嫂
+      - 四婶
+      - 短工
+      - 祥林嫂的婆婆
+      - 卫老婆子
+      events:
+      - type: action
+        actions:
+        - 祥林嫂在厨房里忙碌，扫地、洗菜、杀鸡、宰鹅，动作利落。她一刻不停，脸上渐渐有了笑影，白胖了些。
+        - 新年过后，祥林嫂从河边淘米回来，神色慌张，脸色苍白。她快步走进厨房，放下淘箩。
+      - type: dialogue
+        character: 祥林嫂
+        line: 太太……我……我刚才在河边，看见一个人在对岸徘徊，很像夫家的堂伯……
+        parenthetical: 声音颤抖，低声
+      - type: action
+        actions:
+        - 四婶闻声走来，满脸惊疑。
+      - type: dialogue
+        character: 四婶
+        line: 怎么回事？你仔细说说。
+        parenthetical: 追问
+      - type: action
+        actions:
+        - 祥林嫂低下头，不再说话。鲁四老爷从内室走出。
+      - type: dialogue
+        character: 鲁四老爷
+        line: 这不好。恐怕她是逃出来的。
+        parenthetical: 皱眉，冷冷地
+      - type: action
+        actions:
+        - 灯光转换，十几天后。卫老婆子领着一个三十多岁的女人走进客厅。那女人穿着山里人的衣服，但举止从容。
+      - type: dialogue
+        character: 卫老婆子
+        line: 四老爷，四婶，这是祥林嫂的婆婆，特来请安的。
+        parenthetical: 赔笑
+      - type: dialogue
+        character: 祥林嫂的婆婆
+        line: 四老爷，四婶，实在对不住。开春事务忙，家中只有老的小的，人手不够，特来叫儿媳回去。
+        parenthetical: 从容地，语气恭敬
+      - type: dialogue
+        character: 鲁四老爷
+        line: 既是她的婆婆要她回去，那有什么话可说呢。
+        parenthetical: 冷淡地
+      - type: action
+        actions:
+        - 四婶算清工钱，一共一千七百五十文，全数交给婆婆。祥林嫂的婆婆取了衣服，道谢后与卫老婆子一同离开。
+        - 四婶忽然想起什么。
+      - type: dialogue
+        character: 四婶
+        line: 阿呀，米呢？祥林嫂不是去淘米的么？
+        parenthetical: 惊叫
+      - type: action
+        actions:
+        - 众人分头寻找淘箩。四叔踱出门外，直到河边，才见淘箩平平正正放在岸上，旁边还有一株菜。舞台灯光聚焦在淘箩和菜上。
+      generation_notes:
+      - 将原文中祥林嫂的勤劳通过一系列动作展现
+      - 将祥林嫂婆婆来访和工钱交接浓缩为一场对话和动作
+      - 淘箩和菜作为关键道具，最后定格
+    - scene_number: 2
+      source_chapter: 篷船，篷是全盖起来的，不知道什么人在里面，但事前也没有人去理会他。待到祥林嫂出来淘米，刚刚要跪下去，
+      location: 鲁四老爷家厨房
+      interior_exterior: 内景
+      time: 午后
+      time_note: ''
+      setting: 厨房内，灶台旁堆着柴火，四婶正在洗碗，水声哗哗。阿牛坐在灶前烧火，火光映照。鲁四老爷站在门口，一手背在身后，面色阴沉。
+      characters_present:
+      - 四婶
+      - 鲁四老爷
+      - 阿牛
+      - 卫老婆子
+      events:
+      - type: action
+        actions:
+        - 四婶低头洗碗，水花溅起。鲁四老爷踱步到门口，停下。
+      - type: dialogue
+        character: 鲁四老爷
+        line: 可恶！然而……
+        parenthetical: 皱眉，语气含混
+      - type: action
+        actions:
+        - 四婶停下手中的碗，抬头看了看丈夫，又低头继续洗。阿牛添柴，火苗蹿高。
+      - type: action
+        actions:
+        - 卫老婆子推门进来，满脸堆笑，脚步轻快。
+      - type: dialogue
+        character: 鲁四老爷
+        line: 可恶！
+        parenthetical: 转身瞪向卫老婆子
+      - type: dialogue
+        character: 四婶
+        line: 你是什么意思？亏你还会再来见我们。
+        parenthetical: 放下碗，愤愤地擦手
+      - type: dialogue
+        character: 四婶
+        line: 你自己荐她来，又合伙劫她去，闹得沸反盈天的，大家看了成个什么样子？你拿我们家里开玩笑么？
+        parenthetical: 声音越来越高
+      - type: dialogue
+        character: 卫老婆子
+        line: 阿呀阿呀，我真上当。我这回，就是为此特地来说说清楚的。
+        parenthetical: 搓着手，一脸赔笑
+      - type: dialogue
+        character: 卫老婆子
+        line: 她来求我荐地方，我那里料得到是瞒着她的婆婆的呢。对不起，四老爷，四太太。总是我老发昏不小心，对不起主顾。
+        parenthetical: 弯腰作揖
+      - type: dialogue
+        character: 卫老婆子
+        line: 幸而府上是向来宽洪大量，不肯和小人计较的。这回我一定荐一个好的来折罪……
+        parenthetical: 语气谄媚
+      - type: dialogue
+        character: 鲁四老爷
+        line: 然而……
+        parenthetical: 摆摆手，转身走开
+      - type: action
+        actions:
+        - 卫老婆子连声告退，退出厨房。四婶重新拿起碗，低声叹气。
+      generation_notes: []
+    - scene_number: 3
+      source_chapter: 篷船，篷是全盖起来的，不知道什么人在里面，但事前也没有人去理会他。待到祥林嫂出来淘米，刚刚要跪下去，
+      location: 鲁四老爷家堂屋
+      interior_exterior: 内景
+      time: 新正将尽，午后
+      time_note: ''
+      setting: 堂屋内，摆着桌椅，桌上放着茶具。四婶坐在椅子上纳鞋底，鲁四老爷在旁看书。门外传来脚步声，卫老婆子醉醺醺地走进来，脸泛红晕。
+      characters_present:
+      - 四婶
+      - 鲁四老爷
+      - 卫老婆子
+      events:
+      - type: action
+        actions:
+        - 卫老婆子脚步踉跄，扶住门框，打了个酒嗝。
+      - type: dialogue
+        character: 卫老婆子
+        line: 四太太，四老爷，拜年来了！我回了一趟卫家山的娘家，住下几天，所以来得迟了。
+        parenthetical: 笑嘻嘻地拱手
+      - type: action
+        actions:
+        - 四婶放下鞋底，示意她坐下。卫老婆子一屁股坐在椅子上，拍着大腿。
+      - type: dialogue
+        character: 四婶
+        line: 她呢？祥林嫂现在怎样了？
+        parenthetical: 急切地凑近
+      - type: dialogue
+        character: 卫老婆子
+        line: 她么？
+        parenthetical: 眼睛一亮，提高声音
+      - type: dialogue
+        character: 卫老婆子
+        line: 现在是交了好运了。她婆婆来抓她回去的时候，是早已许给了贺家坳的贺老六的，所以回家之后不几天，也就装在花轿里抬去了。
+        parenthetical: 边说边比划
+      - type: dialogue
+        character: 四婶
+        line: 阿呀，这样的婆婆！……
+        parenthetical: 瞪大眼睛
+      - type: dialogue
+        character: 卫老婆子
+        line: 阿呀，我的太太！你真是大户人家的太太的话。
+        parenthetical: 摆摆手
+      - type: dialogue
+        character: 卫老婆子
+        line: 我们山里人，小户人家，这算得什么？她有小叔子，也得娶老婆。不嫁了她，那里有这一注钱来做聘礼？
+        parenthetical: 压低声音
+      - type: dialogue
+        character: 卫老婆子
+        line: 她的婆婆倒是精明强干的女人呵，很有打算，所以就将她嫁到山里去。倘许给本村人，财礼就不多；惟独肯嫁进深山野坳里去的女人少，所以她就到手了八十千。
+        parenthetical: 竖起手指
+      - type: dialogue
+        character: 卫老婆子
+        line: 现在第二个儿子的媳妇也娶进了，财礼只用了五十千，剩下三十千，还有十吊多钱，单是贺老六那边还欠着；那新郎官也不过十七八岁，就是她那小叔。唉唉，这真是……
+        parenthetical: 摇头叹息
+      - type: dialogue
+        character: 四婶
+        line: 可是祥林嫂真可怜，不肯依？
+        parenthetical: 皱眉
+      - type: dialogue
+        character: 卫老婆子
+        line: 可不是！她婆婆到底硬要她拜堂，她就一头撞在香案角上，额上碰了一个大窟窿，鲜血直流，大声喊着‘我死也不嫁人’。后来到底拜堂成了亲，只留下一个伤疤，现在在额上，一个乌黑凄惨的伤疤。
+        parenthetical: 比划着额头，声音低沉
+      - type: dialogue
+        character: 四婶
+        line: 唉唉，这真是……
+        parenthetical: 低头叹气
+      - type: dialogue
+        character: 卫老婆子
+        line: 后来贺老六去世了，孩子又给狼衔去了，她再到山里来的时候，早上还要做洗锅造饭，割草喂猪，晚上还要洗衣服，缝补衣服，扫地，抹桌子，带孩子，看孩子，还得出城挑担，到河里去挑水，全是她一个人，忙得脚不沾地。
+        parenthetical: 语速加快
+      - type: dialogue
+        character: 卫老婆子
+        line: 她到年底或新年，还得到城里去织布，好挣些钱来养活自己。日子倒比在鲁镇的时候好过些，可是很劳苦，倒也罢了。
+        parenthetical: 顿了顿
+      - type: dialogue
+        character: 卫老婆子
+        line: 只是她常常想到先前，有一个孩子的时候，那时候还好。后来孩子也给狼衔去了，她就觉得什么希望都没有了。回来之后，就常有不如意的事，人们也渐渐的不像先前那样待她了。她有时也常说自己傻，也算是一个罪孽深重的人了。后来人们也常说她，简直成为笑料了。她也就从此不敢再抬头，总是低着头，只是默默的做。
+        parenthetical: 声音渐低
+      - type: dialogue
+        character: 卫老婆子
+        line: 但一到了年底，她就又想起先前，自己家道还过得去的时候，每逢过年，也总要给孩子们做新衣裳，自己也就换新。现在呢，她只得独自默默地做事，也不开口。一到年底，四叔家要祝福，家家要祝福，她就想起了自己先前的一切，什么都完了，就呆呆的想。
+        parenthetical: 叹息着摇头
+      - type: action
+        actions:
+        - 四婶沉默不语，低头摆弄鞋底。鲁四老爷翻书页，发出沙沙声。卫老婆子端起茶杯喝了一口，堂屋里一片寂静。
+      generation_notes:
+      - 将原文中卫老婆子的一段长独白拆分为多轮对话，以增强戏剧性
+      - 删减了原文中'我'的内心独白部分，改为舞台沉默效果
