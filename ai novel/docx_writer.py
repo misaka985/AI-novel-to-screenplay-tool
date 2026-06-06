@@ -57,12 +57,15 @@ def _setup_styles(doc):
     """设置文档自定义样式"""
     styles = doc.styles
 
+    # 统一字体为宋体（剧本标准字体）
+    DEFAULT_FONT = '宋体'
+
     # 场景标题样式
     if 'SceneHeading' not in [s.name for s in styles]:
         style = styles.add_style('SceneHeading', WD_STYLE_TYPE.PARAGRAPH)
         style.font.bold = True
         style.font.size = Pt(12)
-        style.font.name = '微软雅黑'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.space_before = Pt(18)
         style.paragraph_format.space_after = Pt(6)
 
@@ -71,7 +74,7 @@ def _setup_styles(doc):
         style = styles.add_style('CharacterName', WD_STYLE_TYPE.PARAGRAPH)
         style.font.bold = True
         style.font.size = Pt(11)
-        style.font.name = '微软雅黑'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
         style.paragraph_format.space_before = Pt(12)
         style.paragraph_format.space_after = Pt(2)
@@ -80,7 +83,7 @@ def _setup_styles(doc):
     if 'Dialogue' not in [s.name for s in styles]:
         style = styles.add_style('Dialogue', WD_STYLE_TYPE.PARAGRAPH)
         style.font.size = Pt(11)
-        style.font.name = '宋体'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.left_indent = Cm(2.5)
         style.paragraph_format.right_indent = Cm(2.5)
         style.paragraph_format.space_after = Pt(4)
@@ -90,7 +93,7 @@ def _setup_styles(doc):
         style = styles.add_style('Direction', WD_STYLE_TYPE.PARAGRAPH)
         style.font.size = Pt(10)
         style.font.italic = True
-        style.font.name = '宋体'
+        style.font.name = DEFAULT_FONT
         style.font.color.rgb = RGBColor(100, 100, 100)
         style.paragraph_format.left_indent = Cm(3)
         style.paragraph_format.space_after = Pt(2)
@@ -99,7 +102,7 @@ def _setup_styles(doc):
     if 'Action' not in [s.name for s in styles]:
         style = styles.add_style('Action', WD_STYLE_TYPE.PARAGRAPH)
         style.font.size = Pt(11)
-        style.font.name = '宋体'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.space_before = Pt(6)
         style.paragraph_format.space_after = Pt(6)
 
@@ -108,7 +111,7 @@ def _setup_styles(doc):
         style = styles.add_style('Transition', WD_STYLE_TYPE.PARAGRAPH)
         style.font.bold = True
         style.font.size = Pt(10)
-        style.font.name = '微软雅黑'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         style.paragraph_format.space_before = Pt(12)
         style.paragraph_format.space_after = Pt(12)
@@ -116,6 +119,8 @@ def _setup_styles(doc):
 
 def _add_cover_page(doc, metadata):
     """添加封面页"""
+    DEFAULT_FONT = '宋体'
+    
     # 空行留白
     for _ in range(6):
         doc.add_paragraph()
@@ -127,7 +132,7 @@ def _add_cover_page(doc, metadata):
     run = p.add_run(title)
     run.font.size = Pt(28)
     run.font.bold = True
-    run.font.name = '微软雅黑'
+    run.font.name = DEFAULT_FONT
 
     # 空行
     doc.add_paragraph()
