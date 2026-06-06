@@ -22,8 +22,8 @@ ChineseDumper.add_representer(str, str_representer)
 
 def format_screenplay_yaml(screenplay: dict) -> dict:
     """
-    将 AI 返回的原始数据格式化为符合 schema.yaml 定义的结构。
-    将 flat scenes 列表按来源章节分组为 acts。
+    将 AI 返回的原始数据格式化为符合 schema.yaml 定义的话剧台本结构。
+    将 flat scenes 列表按来源章节分组为 acts（幕）。
     """
     # 按来源章节分组场景
     acts = []
@@ -47,7 +47,8 @@ def format_screenplay_yaml(screenplay: dict) -> dict:
             "scene_number": scene.get("scene_number", len(current_scenes) + 1),
             "location": scene.get("location", "未指定"),
             "time": scene.get("time", "日"),
-            "description": scene.get("description", ""),
+            "setting": scene.get("setting", ""),
+            "characters_present": scene.get("characters_present", []),
             "events": scene.get("events", []),
         }
         current_scenes.append(formatted_scene)
@@ -88,8 +89,8 @@ def write_yaml(screenplay: dict, output_path: str) -> str:
     with open(path, 'w', encoding='utf-8') as f:
         # 写入文件头注释
         f.write("# ===========================================\n")
-        f.write("# AI 生成剧本 - 由小说自动转换\n")
-        f.write("# 本文件符合 schema.yaml 定义的剧本格式\n")
+        f.write("# AI 生成话剧台本 - 由小说自动转换\n")
+        f.write("# 本文件符合 schema.yaml 定义的话剧台本格式\n")
         f.write("# 可自由编辑修改以打磨最终剧本\n")
         f.write("# ===========================================\n\n")
 
