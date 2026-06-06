@@ -15,9 +15,10 @@ import yaml
 from config import DEEPSEEK_API_KEY
 from file_parser import extract_text_from_file
 from novel_parser import parse_novel
-from screenplay_converter import convert_novel
+from screenplay_converter import convert_novel, group_scenes_into_acts
 from yaml_writer import write_yaml, format_screenplay_yaml, ChineseDumper
 from docx_writer import create_screenplay_docx
+from character_lines import extract_character_lines, export_character_lines_txt, export_character_lines_docx
 
 app = Flask(__name__, static_folder='static')
 CORS(app)
@@ -44,6 +45,7 @@ class TaskStatus:
         self.result_docx = None
         self.error = None
         self.details = {}
+        self.characters = []  # 缓存角色列表，供台词导出使用
 
     def to_dict(self):
         return {
@@ -176,18 +178,28 @@ def process_novel_task(task_id: str, file_path: str, original_name: str):
         task.progress = 95
         task.message = "正在生成 YAML 文件..."
 
+        # 将场景分组为幕
+        total_acts = metadata.get("total_acts", 3)
+        acts = group_scenes_into_acts(all_scenes, total_acts)
+
         screenplay = {
             "metadata": {
                 "title": metadata.get("title", "未命名剧本"),
                 "adapted_from": original_name,
                 "genre": metadata.get("genre", "剧情"),
                 "synopsis": metadata.get("synopsis", ""),
+                "theme": metadata.get("theme", ""),
                 "tone": metadata.get("tone", ""),
+                "time_setting": metadata.get("time_setting", ""),
+                "place_setting": metadata.get("place_setting", ""),
                 "total_chapters_adapted": len(chapters),
             },
             "characters": characters,
-            "scenes": all_scenes,
+            "acts": acts,
         }
+
+        # 缓存角色列表
+        task.characters = characters
 
         output_filename = f"{task_id}_screenplay.yaml"
         output_path = str(OUTPUT_DIR / output_filename)
@@ -328,6 +340,93 @@ def preview_result(task_id):
         content = f.read()
 
     return jsonify({"content": content})
+
+
+@app.route('/api/characters/<task_id>')
+def get_characters(task_id):
+    """获取剧本角色列表"""
+    task = tasks.get(task_id)
+    if not task:
+        return jsonify({"error": "任务不存在"}), 404
+    if task.status != "completed":
+        return jsonify({"error": "任务未完成"}), 400
+
+    # 从缓存的角色列表或 YAML 文件中读取
+    if task.characters:
+        characters = task.characters
+    else:
+        file_path = OUTPUT_DIR / task.result_file
+        if not file_path.exists():
+            return jsonify({"error": "剧本文件不存在"}), 404
+        with open(file_path, 'r', encoding='utf-8') as f:
+            data = yaml.safe_load(f)
+        characters = data.get("screenplay", {}).get("characters", [])
+
+    # 简化角色信息
+    result = []
+    for char in characters:
+        result.append({
+            "name": char.get("name", ""),
+            "role": char.get("role", ""),
+            "description": char.get("description", "")[:40],
+        })
+    return jsonify({"characters": result})
+
+
+@app.route('/api/export_lines/<task_id>/<path:character_name>')
+def export_character_lines(task_id, character_name):
+    """导出指定角色的台词"""
+    task = tasks.get(task_id)
+    if not task:
+        return jsonify({"error": "任务不存在"}), 404
+    if task.status != "completed":
+        return jsonify({"error": "任务未完成"}), 400
+
+    # 从 YAML 文件读取剧本数据
+    file_path = OUTPUT_DIR / task.result_file
+    if not file_path.exists():
+        return jsonify({"error": "剧本文件不存在"}), 404
+
+    with open(file_path, 'r', encoding='utf-8') as f:
+        data = yaml.safe_load(f)
+
+    screenplay = data.get("screenplay", {})
+    lines = extract_character_lines(screenplay, character_name)
+
+    # 生成导出文件
+    safe_name = character_name.replace(" ", "_")
+    export_filename = f"{task_id}_{safe_name}_lines.txt"
+    export_path = str(OUTPUT_DIR / export_filename)
+
+    metadata = screenplay.get("metadata", {})
+    title = metadata.get("title", "未命名剧本")
+
+    # 写入 TXT 文件
+    with open(export_path, 'w', encoding='utf-8') as f:
+        f.write(f"{title} — {character_name} 台词集\n")
+        f.write("=" * 50 + "\n\n")
+
+        if not lines:
+            f.write("（该角色在剧本中没有台词）\n")
+        else:
+            current_act = 0
+            for line_data in lines:
+                if line_data["act_number"] != current_act:
+                    current_act = line_data["act_number"]
+                    f.write(f"\n{'─' * 40}\n")
+                    f.write(f"第{current_act}幕 {line_data['act_title']}\n")
+                    f.write(f"{'─' * 40}\n\n")
+
+                f.write(f"【场景 {line_data['scene_number']} — {line_data['location']} / {line_data['time']}】\n")
+                if line_data["direction"]:
+                    f.write(f"（{line_data['direction']}）\n")
+                f.write(f"{line_data['content']}\n\n")
+
+    return send_file(
+        export_path,
+        as_attachment=True,
+        download_name=f"{character_name}_台词.txt",
+    )
 
 
 if __name__ == '__main__':

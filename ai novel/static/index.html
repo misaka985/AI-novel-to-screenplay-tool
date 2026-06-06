@@ -102,11 +102,34 @@
                     <button class="btn btn-success" id="downloadDocxBtn">
                         <span class="btn-icon">📄</span> 下载 Word
                     </button>
+                    <button class="btn btn-accent" id="exportLinesBtn">
+                        <span class="btn-icon">💬</span> 导出台词
+                    </button>
                     <button class="btn btn-secondary" id="newTaskBtn">
                         <span class="btn-icon">🔄</span> 新文件
                     </button>
                 </div>
             </section>
+
+            <!-- 角色选择弹窗 -->
+            <div class="modal-overlay" id="modalOverlay" style="display: none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>选择角色导出台词</h3>
+                        <button class="btn btn-ghost" id="modalClose">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="modal-hint">点击角色导出其全部台词，支持多选</p>
+                        <div class="character-grid" id="characterGrid">
+                            <div class="loading-chars">加载中...</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="modalCancel">取消</button>
+                        <button class="btn btn-primary" id="modalExport" disabled>导出台词</button>
+                    </div>
+                </div>
+            </div>
 
             <!-- 错误区域 -->
             <section class="error-section" id="errorSection" style="display: none;">

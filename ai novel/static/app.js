@@ -266,10 +266,124 @@ copyBtn.addEventListener('click', () => {
 newTaskBtn.addEventListener('click', resetAll);
 retryBtn.addEventListener('click', resetAll);
 
+// ===== 角色台词导出 =====
+
+const exportLinesBtn = document.getElementById('exportLinesBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+const modalCancel = document.getElementById('modalCancel');
+const modalExport = document.getElementById('modalExport');
+const characterGrid = document.getElementById('characterGrid');
+let selectedCharacters = [];
+
+exportLinesBtn.addEventListener('click', async () => {
+    if (!currentTaskId) return;
+    selectedCharacters = [];
+    modalExport.disabled = true;
+
+    // 显示弹窗
+    modalOverlay.style.display = 'flex';
+    characterGrid.innerHTML = '<div class="loading-chars">加载角色列表...</div>';
+
+    // 获取角色列表
+    try {
+        const response = await fetch(`/api/characters/${currentTaskId}`);
+        const data = await response.json();
+        const characters = data.characters || [];
+
+        if (characters.length === 0) {
+            characterGrid.innerHTML = '<div class="loading-chars">没有角色信息</div>';
+            return;
+        }
+
+        characterGrid.innerHTML = '';
+        characters.forEach((char, index) => {
+            const chip = document.createElement('div');
+            chip.className = 'character-chip';
+            chip.innerHTML = `
+                <div class="chip-check"></div>
+                <div class="chip-info">
+                    <div class="chip-name">${escapeHtml(char.name)}</div>
+                    <div class="chip-desc">${escapeHtml(char.description || '')}</div>
+                </div>
+                <span class="chip-role">${escapeHtml(char.role || '')}</span>
+            `;
+            chip.addEventListener('click', () => {
+                chip.classList.toggle('selected');
+                const checkDiv = chip.querySelector('.chip-check');
+                if (chip.classList.contains('selected')) {
+                    checkDiv.textContent = '✓';
+                    selectedCharacters.push(char.name);
+                } else {
+                    checkDiv.textContent = '';
+                    selectedCharacters = selectedCharacters.filter(n => n !== char.name);
+                }
+                modalExport.disabled = selectedCharacters.length === 0;
+            });
+            characterGrid.appendChild(chip);
+        });
+    } catch (err) {
+        characterGrid.innerHTML = '<div class="loading-chars">加载失败，请重试</div>';
+    }
+});
+
+function closeModal() {
+    modalOverlay.style.display = 'none';
+    selectedCharacters = [];
+    modalExport.disabled = true;
+}
+
+modalClose.addEventListener('click', closeModal);
+modalCancel.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+});
+
+modalExport.addEventListener('click', async () => {
+    if (selectedCharacters.length === 0) return;
+
+    modalExport.disabled = true;
+    modalExport.textContent = '导出中...';
+
+    for (let i = 0; i < selectedCharacters.length; i++) {
+        const name = selectedCharacters[i];
+        try {
+            // 使用 <a> 标签触发下载，避免浏览器拦截多个 window.open
+            const a = document.createElement('a');
+            a.href = `/api/export_lines/${currentTaskId}/${encodeURIComponent(name)}`;
+            a.download = `${name}_台词.txt`;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            // 每个下载之间间隔一小段时间，避免浏览器拦截
+            if (i < selectedCharacters.length - 1) {
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+        } catch (err) {
+            console.error('导出失败:', name, err);
+        }
+    }
+
+    // 短暂延迟后关闭弹窗
+    setTimeout(() => {
+        closeModal();
+        modalExport.textContent = '导出台词';
+        modalExport.disabled = true;
+    }, 500);
+});
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
 function resetAll() {
     selectedFile = null;
     currentTaskId = null;
     fileInput.value = '';
+    selectedCharacters = [];
 
     uploadArea.style.display = '';
     fileInfo.style.display = 'none';
@@ -277,6 +391,7 @@ function resetAll() {
     progressSection.style.display = 'none';
     resultSection.style.display = 'none';
     errorSection.style.display = 'none';
+    modalOverlay.style.display = 'none';
 
     convertBtn.disabled = false;
     progressFill.style.width = '0%';
