@@ -1,14 +1,19 @@
-# AI 小说转剧本工具
+# AI 小说转话剧剧本工具
 
-将小说文本自动转换为结构化 YAML 格式剧本，帮助作者快速获得可编辑的剧本初稿。
+将小说文本自动转换为规范的话剧剧本格式，帮助作者快速获得可编辑的剧本初稿。
 
 ## 功能特点
 
 - 自动识别章节结构（支持"第X章"、"Chapter X"等多种格式）
-- 智能提取角色信息和关系
-- 逐章转换为专业剧本格式（场景、对白、动作、旁白）
-- 输出符合自定义 Schema 的 YAML 文件
+- 智能提取角色信息和关系（年龄、职业、个性、爱好等）
+- 逐章转换为专业话剧剧本格式（幕-场结构、对白、动作、旁白）
+- 输出符合标准话剧剧本 Schema 的 YAML 文件
 - 保留原文章节对应关系，方便回溯修改
+- 遵循话剧剧本创作规范：
+  - 空间和时间高度集中
+  - 矛盾冲突尖锐突出
+  - 语言表现人物个性
+  - 通过对白和动作推动情节
 
 ## 快速开始
 
@@ -62,32 +67,104 @@ python main.py
     └── sample_novel.txt     # 示例小说（3章悬疑短篇）
 ```
 
+## 输出格式
+
+### 标准话剧剧本结构
+
+剧本输出遵循以下标准格式：
+
+```yaml
+screenplay:
+  metadata:
+    title: "话剧名称"
+    genre: "正剧/悲剧/喜剧/悲喜剧"
+    synopsis: "故事梗概（2-3句话）"
+    theme: "主题思想"
+    tone: "整体基调"
+    time_setting: "时代背景"
+    place_setting: "主要地点"
+  
+  characters:
+    - name: "角色姓名"
+      age: "年龄或年龄段"
+      occupation: "职业"
+      personality: "性格特点"
+      description: "完整描述"
+      role: "主角/配角/龙套"
+      relationships: ["与其他角色的关系"]
+  
+  acts:
+    - act_number: 1
+      title: "第1幕"
+      scenes:
+        - scene_number: 1
+          location: "场景地点"
+          time: "时间描述"
+          setting: "布景说明"
+          characters_present: ["出场角色"]
+          events:
+            - type: stage_direction/dialogue/aside/narration
+              character: "角色名"
+              content: "台词或动作描述"
+              direction: "舞台指示（可选）"
+```
+
+### 话剧剧本格式说明
+
+根据标准话剧剧本规范：
+
+1. **空间和时间高度集中**：人物、情节、场景高度集中在舞台范围内，篇幅不宜过长，人物不宜过多
+
+2. **矛盾冲突尖锐突出**：抓住核心戏剧冲突，没有矛盾冲突就没有戏剧
+
+3. **语言表现人物性**：每个角色的台词都要体现个性特点，结合服装、形象、动作、表情、语言、道具等
+
+4. **事件类型**：
+   - `stage_direction`：舞台指示（布景、上下场、动作等）
+   - `dialogue`：角色台词
+   - `aside`：旁白或独白（角色面向观众）
+   - `narration`：画外旁白（叙述性文字，承上启下）
+
+5. **可使用"旁白"**：用来承上启下或交代时代背景
+
 ## 输出示例
 
 ```yaml
 screenplay:
   metadata:
     title: "暗流"
-    genre: "悬疑"
+    genre: "悬疑剧"
     synopsis: "刑警李明调查一起女作家被杀案，发现死者生前正在撰写揭露商界黑幕的纪实作品..."
+    theme: "正义与邪恶的较量"
+    tone: "沉重紧张"
+    time_setting: "当代"
+    place_setting: "某城市"
+  
   characters:
     - name: "李明"
+      age: "三十五岁"
+      occupation: "刑警"
+      personality: "沉默寡言、观察力敏锐"
+      description: "三十五岁，资深刑警，沉默寡言但观察力极强"
       role: "主角"
-      description: "资深刑警，观察力敏锐"
+      relationships: ["王刚的搭档"]
+  
   acts:
     - act_number: 1
-      title: "第一章 暴雨之夜"
+      title: "第1幕"
       scenes:
         - scene_number: 1
           location: "刑警队办公室/内"
           time: "夜"
+          setting: "舞台中央一张办公桌，桌上散落着案件卷宗和照片"
+          characters_present: ["李明", "王刚"]
           events:
-            - type: action
-              character: "李明"
-              content: "站在窗前抽烟，望着窗外的暴雨"
+            - type: stage_direction
+              content: "李明站在窗前抽烟，望着窗外的暴雨"
             - type: dialogue
               character: "王刚"
               content: "老李，现场照片出来了。"
+              direction: "推门进来，手里拿着一叠照片"
 ```
 
 ## 支持的小说格式
