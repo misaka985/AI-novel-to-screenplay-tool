@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 小说转剧本工具</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>AI 小说转剧本</h1>
+            </div>
+            <p class="subtitle">上传小说文件，AI 自动转换为结构化 YAML 剧本</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 上传区域 -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📂</div>
+                    <h3>拖拽文件到此处，或点击选择</h3>
+                    <p class="upload-hint">支持 TXT、PDF、Word (.docx) 格式</p>
+                    <input type="file" id="fileInput" accept=".txt,.pdf,.docx,.doc" hidden>
+                    <button class="btn btn-primary" id="selectBtn">选择文件</button>
+                </div>
+
+                <!-- 文件信息 -->
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-card">
+                        <span class="file-icon" id="fileIcon">📄</span>
+                        <div class="file-details">
+                            <span class="file-name" id="fileName"></span>
+                            <span class="file-size" id="fileSize"></span>
+                        </div>
+                        <button class="btn btn-sm btn-ghost" id="removeFile">✕</button>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="convertBtn">
+                        <span class="btn-icon">⚡</span> 开始转换
+                    </button>
+                </div>
+            </section>
+
+            <!-- 进度区域 -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-header">
+                    <h3 id="progressTitle">正在处理...</h3>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-message" id="progressMessage">准备中...</p>
+
+                <!-- 步骤指示器 -->
+                <div class="steps">
+                    <div class="step" id="step1">
+                        <div class="step-dot"></div>
+                        <span>解析文件</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-dot"></div>
+                        <span>识别章节</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-dot"></div>
+                        <span>AI 转换</span>
+                    </div>
+                    <div class="step" id="step4">
+                        <div class="step-dot"></div>
+                        <span>生成 YAML</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 结果区域 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <h3>✅ 转换完成</h3>
+                    <div class="result-stats" id="resultStats"></div>
+                </div>
+
+                <!-- YAML 预览 -->
+                <div class="preview-area">
+                    <div class="preview-toolbar">
+                        <span>📝 YAML 预览</span>
+                        <button class="btn btn-sm btn-ghost" id="copyBtn">复制</button>
+                    </div>
+                    <pre class="yaml-preview" id="yamlPreview"></pre>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="downloadBtn">
+                        <span class="btn-icon">⬇️</span> 下载 YAML
+                    </button>
+                    <button class="btn btn-success" id="downloadDocxBtn">
+                        <span class="btn-icon">📄</span> 下载 Word
+                    </button>
+                    <button class="btn btn-secondary" id="newTaskBtn">
+                        <span class="btn-icon">🔄</span> 新文件
+                    </button>
+                </div>
+            </section>
+
+            <!-- 错误区域 -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <span class="error-icon">⚠️</span>
+                    <h3>转换失败</h3>
+                    <p id="errorMessage"></p>
+                    <button class="btn btn-secondary" id="retryBtn">重新尝试</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部说明 -->
+        <footer class="footer">
+            <p>支持格式：TXT / PDF / Word &nbsp;|&nbsp; 要求：至少包含 3 个章节 &nbsp;|&nbsp; 由 DeepSeek AI 驱动</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
