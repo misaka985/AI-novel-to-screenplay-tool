@@ -44,7 +44,6 @@ def call_api(client: OpenAI, prompt: str, system: str = SYSTEM_PROMPT) -> str:
 
 def parse_json_response(text: str) -> dict:
     """从 API 响应中解析 JSON，处理可能的 markdown 包裹"""
-    # 去除可能的 markdown 代码块标记
     text = text.strip()
     if text.startswith("```json"):
         text = text[7:]
@@ -58,7 +57,6 @@ def parse_json_response(text: str) -> dict:
         return json.loads(text)
     except json.JSONDecodeError as e:
         console.print(f"[yellow]警告：JSON 解析失败，尝试修复...[/yellow]")
-        # 尝试找到第一个 { 和最后一个 }
         start = text.find('{')
         end = text.rfind('}')
         if start != -1 and end != -1:
@@ -71,7 +69,6 @@ def parse_json_response(text: str) -> dict:
 
 def extract_characters(client: OpenAI, chapters: list[Chapter]) -> list[dict]:
     """从前几章提取角色信息"""
-    # 取前 3 章的内容用于角色分析
     combined_text = "\n\n".join(
         f"【{ch.title}】\n{ch.content[:1500]}"
         for ch in chapters[:3]
@@ -127,6 +124,31 @@ def generate_metadata(
     return parse_json_response(response)
 
 
+def group_scenes_into_acts(all_scenes: list[dict], total_acts: int = 3) -> list[dict]:
+    """将场景分组到各个幕中"""
+    acts = []
+    scenes_per_act = len(all_scenes) // total_acts
+    remainder = len(all_scenes) % total_acts
+
+    start = 0
+    for act_num in range(1, total_acts + 1):
+        end = start + scenes_per_act + (1 if act_num <= remainder else 0)
+        act_scenes = all_scenes[start:end]
+
+        # 为每场分配幕内场景序号
+        for i, scene in enumerate(act_scenes, 1):
+            scene["scene_number"] = i
+
+        acts.append({
+            "act_number": act_num,
+            "title": f"第{act_num}幕",
+            "scenes": act_scenes
+        })
+        start = end
+
+    return acts
+
+
 def convert_novel(chapters: list[Chapter]) -> dict:
     """
     完整的小说转剧本流程。
@@ -139,19 +161,16 @@ def convert_novel(chapters: list[Chapter]) -> dict:
         TextColumn("[progress.description]{task.description}"),
         console=console,
     ) as progress:
-        # 第一步：提取角色
         task = progress.add_task("正在分析角色...", total=None)
         characters = extract_characters(client, chapters)
         progress.update(task, description=f"[green]✓ 识别到 {len(characters)} 个角色")
         progress.remove_task(task)
 
-        # 第二步：生成元数据
         task = progress.add_task("正在生成剧本元数据...", total=None)
         metadata = generate_metadata(client, chapters, characters)
         progress.update(task, description="[green]✓ 元数据生成完成")
         progress.remove_task(task)
 
-        # 第三步：逐章转换
         all_scenes = []
         task = progress.add_task("正在转换章节...", total=len(chapters))
 
@@ -162,7 +181,6 @@ def convert_novel(chapters: list[Chapter]) -> dict:
             )
             scenes = convert_chapter(client, chapter, characters)
 
-            # 为场景添加来源章节标记
             for scene in scenes:
                 scene["source_chapter"] = chapter.title
 
@@ -171,18 +189,23 @@ def convert_novel(chapters: list[Chapter]) -> dict:
 
         progress.update(task, description=f"[green]✓ 全部 {len(chapters)} 章转换完成")
 
-    # 组装完整剧本结构
+    total_acts = metadata.get("total_acts", 3)
+    acts = group_scenes_into_acts(all_scenes, total_acts)
+
     screenplay = {
         "metadata": {
             "title": metadata.get("title", "未命名剧本"),
             "adapted_from": "原创小说",
             "genre": metadata.get("genre", "剧情"),
             "synopsis": metadata.get("synopsis", ""),
+            "theme": metadata.get("theme", ""),
             "tone": metadata.get("tone", ""),
+            "time_setting": metadata.get("time_setting", ""),
+            "place_setting": metadata.get("place_setting", ""),
             "total_chapters_adapted": len(chapters),
         },
         "characters": characters,
-        "scenes": all_scenes,
+        "acts": acts,
     }
 
     return screenplay
