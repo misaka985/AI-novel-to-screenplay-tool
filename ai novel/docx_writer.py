@@ -57,12 +57,15 @@ def _setup_styles(doc):
     """设置文档自定义样式"""
     styles = doc.styles
 
+    # 统一字体为宋体（剧本标准字体）
+    DEFAULT_FONT = '宋体'
+
     # 场景标题样式
     if 'SceneHeading' not in [s.name for s in styles]:
         style = styles.add_style('SceneHeading', WD_STYLE_TYPE.PARAGRAPH)
         style.font.bold = True
         style.font.size = Pt(12)
-        style.font.name = '微软雅黑'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.space_before = Pt(18)
         style.paragraph_format.space_after = Pt(6)
 
@@ -71,7 +74,7 @@ def _setup_styles(doc):
         style = styles.add_style('CharacterName', WD_STYLE_TYPE.PARAGRAPH)
         style.font.bold = True
         style.font.size = Pt(11)
-        style.font.name = '微软雅黑'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
         style.paragraph_format.space_before = Pt(12)
         style.paragraph_format.space_after = Pt(2)
@@ -80,7 +83,7 @@ def _setup_styles(doc):
     if 'Dialogue' not in [s.name for s in styles]:
         style = styles.add_style('Dialogue', WD_STYLE_TYPE.PARAGRAPH)
         style.font.size = Pt(11)
-        style.font.name = '宋体'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.left_indent = Cm(2.5)
         style.paragraph_format.right_indent = Cm(2.5)
         style.paragraph_format.space_after = Pt(4)
@@ -90,7 +93,7 @@ def _setup_styles(doc):
         style = styles.add_style('Direction', WD_STYLE_TYPE.PARAGRAPH)
         style.font.size = Pt(10)
         style.font.italic = True
-        style.font.name = '宋体'
+        style.font.name = DEFAULT_FONT
         style.font.color.rgb = RGBColor(100, 100, 100)
         style.paragraph_format.left_indent = Cm(3)
         style.paragraph_format.space_after = Pt(2)
@@ -99,7 +102,7 @@ def _setup_styles(doc):
     if 'Action' not in [s.name for s in styles]:
         style = styles.add_style('Action', WD_STYLE_TYPE.PARAGRAPH)
         style.font.size = Pt(11)
-        style.font.name = '宋体'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.space_before = Pt(6)
         style.paragraph_format.space_after = Pt(6)
 
@@ -108,7 +111,7 @@ def _setup_styles(doc):
         style = styles.add_style('Transition', WD_STYLE_TYPE.PARAGRAPH)
         style.font.bold = True
         style.font.size = Pt(10)
-        style.font.name = '微软雅黑'
+        style.font.name = DEFAULT_FONT
         style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.RIGHT
         style.paragraph_format.space_before = Pt(12)
         style.paragraph_format.space_after = Pt(12)
@@ -116,6 +119,8 @@ def _setup_styles(doc):
 
 def _add_cover_page(doc, metadata):
     """添加封面页"""
+    DEFAULT_FONT = '宋体'
+    
     # 空行留白
     for _ in range(6):
         doc.add_paragraph()
@@ -127,7 +132,7 @@ def _add_cover_page(doc, metadata):
     run = p.add_run(title)
     run.font.size = Pt(28)
     run.font.bold = True
-    run.font.name = '微软雅黑'
+    run.font.name = DEFAULT_FONT
 
     # 空行
     doc.add_paragraph()
@@ -150,12 +155,12 @@ def _add_cover_page(doc, metadata):
     # 空行
     doc.add_paragraph()
 
-    # 梗概
-    synopsis = metadata.get("synopsis", "")
-    if synopsis:
+    # 梗概 / logline
+    logline = metadata.get("logline", "") or metadata.get("synopsis", "")
+    if logline:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = p.add_run(synopsis)
+        run = p.add_run(logline)
         run.font.size = Pt(11)
         run.font.color.rgb = RGBColor(80, 80, 80)
 
@@ -163,11 +168,11 @@ def _add_cover_page(doc, metadata):
     for _ in range(4):
         doc.add_paragraph()
 
-    adapted_from = metadata.get("adapted_from", "")
-    if adapted_from:
+    author = metadata.get("author", "")
+    if author:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = p.add_run(f"改编自：{adapted_from}")
+        run = p.add_run(f"原作者：{author}")
         run.font.size = Pt(10)
         run.font.color.rgb = RGBColor(150, 150, 150)
 
@@ -234,12 +239,18 @@ def _add_act(doc, act):
 
 def _add_scene(doc, scene):
     """添加单个场景"""
-    # 场景头（Slug Line）
     scene_num = scene.get("scene_number", "")
     location = scene.get("location", "未指定")
+    interior_exterior = scene.get("interior_exterior", "")
     time = scene.get("time", "日")
+    time_note = scene.get("time_note", "")
+    setting = scene.get("setting", "")
 
-    slug_line = f"场景 {scene_num}  {location} — {time}"
+    # 场景头：【内景/外景】 地点 - 时间
+    ie_prefix = f"【{interior_exterior}】 " if interior_exterior else ""
+    slug_line = f"场景 {scene_num}  {ie_prefix}{location} — {time}"
+    if time_note:
+        slug_line += f"（{time_note}）"
 
     try:
         p = doc.add_paragraph(slug_line, style='SceneHeading')
@@ -250,95 +261,93 @@ def _add_scene(doc, scene):
         run.font.size = Pt(12)
         p.paragraph_format.space_before = Pt(18)
 
-    # 场景描述
-    description = scene.get("description", "")
-    if description:
+    # 布景说明
+    if setting:
         try:
-            doc.add_paragraph(description, style='Action')
+            doc.add_paragraph(setting, style='Action')
         except KeyError:
-            p = doc.add_paragraph(description)
+            p = doc.add_paragraph(setting)
             p.paragraph_format.space_after = Pt(6)
+
+    # 来源章节
+    source_chapter = scene.get("source_chapter", "")
+    if source_chapter:
+        p = doc.add_paragraph()
+        run = p.add_run(f"——改编自「{source_chapter}」")
+        run.font.size = Pt(9)
+        run.font.color.rgb = RGBColor(150, 150, 150)
+        run.font.italic = True
 
     # 事件
     events = scene.get("events", [])
     for event in events:
         _add_event(doc, event)
 
+    # generation_notes
+    notes = scene.get("generation_notes", [])
+    if notes:
+        doc.add_paragraph()
+        for note in notes:
+            p = doc.add_paragraph()
+            run = p.add_run(f"【复核建议】{note}")
+            run.font.size = Pt(9)
+            run.font.color.rgb = RGBColor(120, 120, 120)
+            run.font.italic = True
+
 
 def _add_event(doc, event):
-    """添加单个事件（对白/动作/旁白/转场）"""
+    """添加单个事件（action / dialogue）"""
     event_type = event.get("type", "action")
-    character = event.get("character", "")
-    content = event.get("content", "")
-    direction = event.get("direction", "")
 
     if event_type == "dialogue":
+        character = event.get("character", "")
+        line = event.get("line", "") or event.get("content", "")
+        parenthetical = event.get("parenthetical", "") or event.get("direction", "")
+
         # 角色名（居中，加粗）
         try:
-            doc.add_paragraph(character.upper(), style='CharacterName')
+            doc.add_paragraph(character, style='CharacterName')
         except KeyError:
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            run = p.add_run(character.upper())
+            run = p.add_run(character)
             run.font.bold = True
 
-        # 表演指导（如有）
-        if direction:
+        # 表演提示（如有）
+        if parenthetical:
             try:
-                doc.add_paragraph(direction, style='Direction')
+                doc.add_paragraph(f"（{parenthetical}）", style='Direction')
             except KeyError:
-                p = doc.add_paragraph(f"  {direction}")
+                p = doc.add_paragraph(f"  （{parenthetical}）")
                 p.paragraph_format.left_indent = Cm(3)
-                for run in p.runs:
-                    run.font.italic = True
-                    run.font.size = Pt(10)
+                for r in p.runs:
+                    r.font.italic = True
+                    r.font.size = Pt(10)
 
-        # 对白内容
+        # 台词
         try:
-            doc.add_paragraph(content, style='Dialogue')
+            doc.add_paragraph(line, style='Dialogue')
         except KeyError:
-            p = doc.add_paragraph(content)
+            p = doc.add_paragraph(line)
             p.paragraph_format.left_indent = Cm(2.5)
             p.paragraph_format.right_indent = Cm(2.5)
 
     elif event_type == "action":
-        # 动作描写
-        action_text = f"{character}  {content}" if character else content
-        try:
-            doc.add_paragraph(action_text, style='Action')
-        except KeyError:
-            doc.add_paragraph(action_text)
-
-    elif event_type == "voiceover":
-        # 画外音/内心独白
-        try:
-            p = doc.add_paragraph(f"{character}（画外音）", style='CharacterName')
-        except KeyError:
-            p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            run = p.add_run(f"{character}（画外音）")
-            run.font.bold = True
-
-        try:
-            doc.add_paragraph(content, style='Dialogue')
-        except KeyError:
-            p = doc.add_paragraph(content)
-            p.paragraph_format.left_indent = Cm(2.5)
-
-    elif event_type == "transition":
-        # 转场指示
-        try:
-            doc.add_paragraph(content, style='Transition')
-        except KeyError:
-            p = doc.add_paragraph(content)
-            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            for run in p.runs:
-                run.font.bold = True
-
-    elif event_type == "note":
-        # 编剧备注（灰色小字）
-        p = doc.add_paragraph()
-        run = p.add_run(f"【编剧备注】{content}")
-        run.font.size = Pt(9)
-        run.font.color.rgb = RGBColor(150, 150, 150)
-        run.font.italic = True
+        # 动作描述：取 actions 数组或旧格式的 content
+        actions = event.get("actions", [])
+        if actions:
+            for action_text in actions:
+                try:
+                    doc.add_paragraph(action_text, style='Action')
+                except KeyError:
+                    doc.add_paragraph(action_text)
+        else:
+            # 兼容旧格式
+            character = event.get("character", "")
+            content = event.get("content", "")
+            action_text = f"{character}  {content}" if character else content
+            if action_text:
+                try:
+                    doc.add_paragraph(action_text, style='Action')
+                except KeyError:
+                    doc.add_paragraph(action_text)
