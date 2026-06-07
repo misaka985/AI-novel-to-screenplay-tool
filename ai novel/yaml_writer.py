@@ -22,10 +22,42 @@ ChineseDumper.add_representer(str, str_representer)
 
 def format_screenplay_yaml(screenplay: dict) -> dict:
     """
-    将 AI 返回的原始数据格式化为符合 schema.yaml 定义的结构。
-    将 flat scenes 列表按来源章节分组为 acts。
+    将 AI 返回的原始数据格式化为符合 schema.yaml 定义的话剧台本结构。
+    将 flat scenes 列表按来源章节分组为 acts（幕）。
     """
-    # 按来源章节分组场景
+    # 如果 screenplay 已经包含 acts 结构，直接格式化使用
+    if "acts" in screenplay and screenplay["acts"]:
+        formatted_acts = []
+        for act in screenplay["acts"]:
+            formatted_scenes = []
+            for scene in act.get("scenes", []):
+                formatted_scenes.append({
+                    "scene_number": scene.get("scene_number", len(formatted_scenes) + 1),
+                    "source_chapter": scene.get("source_chapter", ""),
+                    "location": scene.get("location", "未指定"),
+                    "interior_exterior": scene.get("interior_exterior", "内景"),
+                    "time": scene.get("time", "日"),
+                    "time_note": scene.get("time_note", ""),
+                    "setting": scene.get("setting", ""),
+                    "characters_present": scene.get("characters_present", []),
+                    "events": scene.get("events", []),
+                    "generation_notes": scene.get("generation_notes", []),
+                })
+            formatted_acts.append({
+                "act_number": act.get("act_number", len(formatted_acts) + 1),
+                "title": act.get("title", ""),
+                "scenes": formatted_scenes,
+            })
+        output = {
+            "screenplay": {
+                "metadata": screenplay.get("metadata", {}),
+                "characters": screenplay.get("characters", []),
+                "acts": formatted_acts,
+            }
+        }
+        return output
+
+    # 旧格式：从 flat scenes 列表按来源章节分组
     acts = []
     current_chapter = None
     current_scenes = []
@@ -42,17 +74,20 @@ def format_screenplay_yaml(screenplay: dict) -> dict:
             current_chapter = source
             current_scenes = []
 
-        # 格式化单个场景
         formatted_scene = {
             "scene_number": scene.get("scene_number", len(current_scenes) + 1),
+            "source_chapter": scene.get("source_chapter", ""),
             "location": scene.get("location", "未指定"),
+            "interior_exterior": scene.get("interior_exterior", "内景"),
             "time": scene.get("time", "日"),
-            "description": scene.get("description", ""),
+            "time_note": scene.get("time_note", ""),
+            "setting": scene.get("setting", ""),
+            "characters_present": scene.get("characters_present", []),
             "events": scene.get("events", []),
+            "generation_notes": scene.get("generation_notes", []),
         }
         current_scenes.append(formatted_scene)
 
-    # 添加最后一组
     if current_scenes:
         acts.append({
             "act_number": len(acts) + 1,
@@ -60,7 +95,6 @@ def format_screenplay_yaml(screenplay: dict) -> dict:
             "scenes": current_scenes,
         })
 
-    # 构建符合 schema 的完整结构
     output = {
         "screenplay": {
             "metadata": screenplay.get("metadata", {}),
@@ -88,8 +122,8 @@ def write_yaml(screenplay: dict, output_path: str) -> str:
     with open(path, 'w', encoding='utf-8') as f:
         # 写入文件头注释
         f.write("# ===========================================\n")
-        f.write("# AI 生成剧本 - 由小说自动转换\n")
-        f.write("# 本文件符合 schema.yaml 定义的剧本格式\n")
+        f.write("# AI 生成话剧台本 - 由小说自动转换\n")
+        f.write("# 本文件符合 schema.yaml 定义的话剧台本格式\n")
         f.write("# 可自由编辑修改以打磨最终剧本\n")
         f.write("# ===========================================\n\n")
 
