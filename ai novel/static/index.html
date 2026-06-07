@@ -14,6 +14,7 @@
             <div class="logo">
                 <span class="logo-icon">🎬</span>
                 <h1>AI 小说转剧本</h1>
+                <span class="badge">Beta</span>
             </div>
             <p class="subtitle">上传小说文件，AI 自动转换为结构化 YAML 剧本</p>
         </header>
@@ -28,6 +29,14 @@
                     <p class="upload-hint">支持 TXT、PDF、Word (.docx) 格式</p>
                     <input type="file" id="fileInput" accept=".txt,.pdf,.docx,.doc" hidden>
                     <button class="btn btn-primary" id="selectBtn">选择文件</button>
+                </div>
+
+                <!-- 测试样例 -->
+                <div class="sample-section" id="sampleSection">
+                    <p class="sample-hint">📚 或选择测试样例快速体验：</p>
+                    <div class="sample-list" id="sampleList">
+                        <span class="sample-loading">加载中...</span>
+                    </div>
                 </div>
 
                 <!-- 文件信息 -->
@@ -89,9 +98,20 @@
                 <div class="preview-area">
                     <div class="preview-toolbar">
                         <span>📝 YAML 预览</span>
-                        <button class="btn btn-sm btn-ghost" id="copyBtn">复制</button>
+                        <div class="toolbar-actions">
+                            <button class="btn btn-sm btn-ghost" id="editBtn">✏️ 编辑</button>
+                            <button class="btn btn-sm btn-ghost" id="copyBtn">复制</button>
+                        </div>
                     </div>
                     <pre class="yaml-preview" id="yamlPreview"></pre>
+                    <textarea class="yaml-editor" id="yamlEditor" style="display: none;"></textarea>
+                    <div class="edit-toolbar" id="editToolbar" style="display: none;">
+                        <span class="save-status" id="saveStatus"></span>
+                        <div>
+                            <button class="btn btn-sm btn-secondary" id="cancelEditBtn">取消</button>
+                            <button class="btn btn-sm btn-primary" id="saveEditBtn">💾 保存修改</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- 操作按钮 -->
@@ -102,11 +122,34 @@
                     <button class="btn btn-success" id="downloadDocxBtn">
                         <span class="btn-icon">📄</span> 下载 Word
                     </button>
+                    <button class="btn btn-accent" id="exportLinesBtn">
+                        <span class="btn-icon">💬</span> 导出台词
+                    </button>
                     <button class="btn btn-secondary" id="newTaskBtn">
                         <span class="btn-icon">🔄</span> 新文件
                     </button>
                 </div>
             </section>
+
+            <!-- 角色选择弹窗 -->
+            <div class="modal-overlay" id="modalOverlay" style="display: none;">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>选择角色导出台词</h3>
+                        <button class="btn btn-ghost" id="modalClose">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="modal-hint">点击角色导出其全部台词，支持多选</p>
+                        <div class="character-grid" id="characterGrid">
+                            <div class="loading-chars">加载中...</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="modalCancel">取消</button>
+                        <button class="btn btn-primary" id="modalExport" disabled>导出台词</button>
+                    </div>
+                </div>
+            </div>
 
             <!-- 错误区域 -->
             <section class="error-section" id="errorSection" style="display: none;">
