@@ -1,194 +1,53 @@
-# ============================================================
-# 剧本 YAML Schema 定义
-# 版本: 1.0
-# 说明: 定义 AI 小说转剧本工具的输出格式规范
-# ============================================================
+# AI 小说转话剧台本 - YAML Schema 定义
+# 本文件定义了生成的 YAML 文件的数据结构规范
 
-# 根节点
+$schema: "http://json-schema.org/draft-07/schema#"
+
 screenplay:
-  type: object
-  required: [metadata, characters, acts]
-  properties:
+  # 元数据
+  metadata:
+    title: ""                    # 剧本标题
+    author: ""                   # 原作者（未知则填"未知"）
+    genre: ""                    # 类型：正剧/悲剧/喜剧/悲喜剧
+    logline: ""                  # 一句话梗概，概括核心冲突
+    theme: ""                    # 主题思想
+    tone: ""                     # 整体基调：沉重/轻快/紧张/温情等
+    time_setting: ""             # 时代背景
+    place_setting: ""            # 主要地点
+    total_chapters_adapted: 0    # 改编的小说章节数
 
-    # ----------------------------------------------------------
-    # 元数据：剧本基本信息
-    # ----------------------------------------------------------
-    metadata:
-      type: object
-      required: [title, genre, synopsis]
-      properties:
-        title:
-          type: string
-          description: "剧本标题"
-          example: "星落长安"
+  # 角色表
+  characters:
+    - name: ""                   # 角色姓名
+      age: ""                    # 年龄或年龄段
+      gender: ""                 # 性别
+      occupation: ""             # 职业
+      personality: ""            # 性格特点
+      description: ""            # 完整描述
+      role: ""                   # 主角/配角/龙套
+      relationships: []          # 与其他角色的关系列表
 
-        adapted_from:
-          type: string
-          description: "改编来源（原小说名称或描述）"
-          example: "同名网络小说"
-
-        author:
-          type: string
-          description: "原作者"
-
-        adapter:
-          type: string
-          description: "改编者"
-          default: "AI 辅助生成"
-
-        genre:
-          type: string
-          description: "剧本类型"
-          enum: [剧情, 喜剧, 悬疑, 爱情, 奇幻, 科幻, 历史, 恐怖, 动作, 其他]
-
-        synopsis:
-          type: string
-          description: "故事梗概（2-5句话）"
-
-        tone:
-          type: string
-          description: "整体基调"
-          example: "沉重而温暖"
-
-        target_medium:
-          type: string
-          description: "目标媒介"
-          enum: [电影, 电视剧, 短剧, 舞台剧, 广播剧]
-          default: "电视剧"
-
-        total_chapters_adapted:
-          type: integer
-          description: "改编的原小说章节数"
-
-        created_at:
-          type: string
-          format: date
-          description: "生成日期"
-
-    # ----------------------------------------------------------
-    # 角色表：所有出场人物
-    # ----------------------------------------------------------
-    characters:
-      type: array
-      min_items: 1
-      items:
-        type: object
-        required: [name, role]
-        properties:
-          name:
-            type: string
-            description: "角色姓名"
-
-          description:
-            type: string
-            description: "外貌、性格简述"
-
-          role:
-            type: string
-            description: "角色定位"
-            enum: [主角, 配角, 龙套]
-
-          age:
-            type: string
-            description: "年龄或年龄段"
-            example: "25岁 / 中年"
-
-          relationships:
-            type: array
-            items:
-              type: string
-            description: "与其他角色的关系"
-            example: ["李明的妻子", "王刚的上司"]
-
-          first_appearance:
-            type: string
-            description: "首次出场的场景编号"
-
-    # ----------------------------------------------------------
-    # 幕结构：按章节/幕组织场景
-    # ----------------------------------------------------------
-    acts:
-      type: array
-      min_items: 1
-      description: "幕列表，每幕对应原小说的一个章节或逻辑段落"
-      items:
-        type: object
-        required: [act_number, scenes]
-        properties:
-          act_number:
-            type: integer
-            description: "幕序号"
-
-          title:
-            type: string
-            description: "幕标题（通常对应原章节名）"
-
-          scenes:
-            type: array
-            min_items: 1
-            items:
-              type: object
-              required: [scene_number, location, time, events]
-              properties:
-                scene_number:
-                  type: integer
-                  description: "场景序号（幕内编号）"
-
-                location:
-                  type: string
-                  description: "场景地点"
-                  example: "李家客厅/内"
-
-                time:
-                  type: string
-                  description: "时间标记"
-                  enum: [日, 夜, 黄昏, 黎明, 晨, 午后, 不定]
-
-                description:
-                  type: string
-                  description: "场景环境描写，镜头初始画面"
-
-                weather:
-                  type: string
-                  description: "天气/氛围（可选）"
-                  example: "大雨"
-
-                source_chapter:
-                  type: string
-                  description: "对应原小说章节，用于回溯"
-
-                events:
-                  type: array
-                  min_items: 1
-                  description: "场景内事件序列（动作、对白、旁白、转场）"
-                  items:
-                    type: object
-                    required: [type, content]
-                    properties:
-                      type:
-                        type: string
-                        description: "事件类型"
-                        enum: [action, dialogue, voiceover, transition, note]
-                        # action: 角色动作/表情描写
-                        # dialogue: 角色对白
-                        # voiceover: 画外音/内心独白
-                        # transition: 转场指示（切到、淡入等）
-                        # note: 编剧备注（不出现在最终剧本）
-
-                      character:
-                        type: string
-                        description: "执行动作或说话的角色（transition/note 时可省略）"
-
-                      content:
-                        type: string
-                        description: "具体内容（对白文本/动作描写/转场指令）"
-
-                      direction:
-                        type: string
-                        description: "表演指导/情绪提示（可选）"
-                        example: "(低声、颤抖地)"
-
-                      parenthetical:
-                        type: string
-                        description: "括号内补充说明"
-                        example: "对着窗外说"
+  # 幕
+  acts:
+    - act_number: 1              # 幕序号
+      title: ""                  # 幕标题（如"第1幕"）
+      scenes:
+        # 场景
+        - scene_number: 1        # 场景序号
+          source_chapter: ""     # 来源章节名（只有真实章节名，不确定则留空）
+          location: ""           # 场景地点
+          interior_exterior: ""  # 内景/外景
+          time: ""               # 时间描述（如：日/夜/夏日午后）
+          time_note: ""          # 倒叙/插叙说明（可选，正常时序留空）
+          setting: ""            # 布景说明
+          characters_present: [] # 本场出场角色名列表
+          events:
+            # 事件只有两种类型：action 和 dialogue
+            - type: "action"
+              actions:           # 动作描述数组，每项是一条独立动作，不加角色名
+                - ""
+            - type: "dialogue"
+              character: ""      # 说话角色名
+              line: ""           # 台词内容
+              parenthetical: ""  # 表演提示（可选，如：愤怒地、低声）
+          generation_notes: []   # AI 修正说明和人工复核建议
