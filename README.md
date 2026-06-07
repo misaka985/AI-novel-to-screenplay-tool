@@ -39,6 +39,9 @@ python main.py examples/sample_novel.txt
 
 # 方式二：交互式输入
 python main.py
+
+# 方式三：网页端交互
+python app.py
 ```
 
 ### 4. 查看输出
