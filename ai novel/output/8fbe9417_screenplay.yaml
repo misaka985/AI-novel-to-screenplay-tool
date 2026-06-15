@@ -1,0 +1,369 @@
+# ===========================================
+# AI 生成话剧台本 - 由小说自动转换
+# 本文件符合 schema.yaml 定义的话剧台本格式
+# 可自由编辑修改以打磨最终剧本
+# ===========================================
+
+screenplay:
+  metadata:
+    title: 暗流之夜
+    author: 未知
+    genre: 悬疑正剧
+    logline: 刑警李明调查女作家陈雨薇被杀案，发现她笔下揭露的黑暗真相正指向凶手，而凶手就在身边。
+    theme: 真相与正义在黑暗中交织，每个人都要为自己的选择付出代价。
+    tone: 沉重紧张
+    time_setting: 当代
+    place_setting: 城市中的刑警队办公室、死者公寓、方氏集团办公楼
+    total_chapters_adapted: 3
+  characters:
+  - name: 李明
+    age: 中年
+    gender: 男
+    occupation: 刑警队长
+    personality: 沉稳、敏锐、观察力强、善于推理
+    description: 中年刑警队长，经验丰富，心思缜密，善于从细节中发现线索，冷静果断
+    role: 主角
+    relationships:
+    - 王刚的上司
+    - 方哲远的调查者
+  - name: 陈雨薇
+    age: 28岁
+    gender: 女
+    occupation: 自由撰稿人
+    personality: 神秘、独立、有冒险精神
+    description: 28岁自由撰稿人，独居高档公寓，戴着昂贵手表，正在撰写揭露企业黑幕的纪实作品《暗流》
+    role: 主角
+    relationships:
+    - 李明调查的死者
+    - 方哲远的朋友
+  - name: 王刚
+    age: 青年
+    gender: 男
+    occupation: 刑警
+    personality: 勤恳、直率、配合度高
+    description: 青年刑警，李明的助手，工作认真，性格直爽，协助李明调查案件
+    role: 配角
+    relationships:
+    - 李明的下属
+  - name: 方哲远
+    age: 32岁
+    gender: 男
+    occupation: 方氏集团二公子
+    personality: 自信、狡猾、善于掩饰
+    description: 32岁方氏集团二公子，身材高大，面容英俊，表面镇定但内心复杂，与死者有DNA联系
+    role: 配角
+    relationships:
+    - 陈雨薇的朋友
+    - 李明调查的嫌疑人
+  - name: 老周
+    age: 中年
+    gender: 男
+    occupation: 法医
+    personality: 专业、严谨、话少
+    description: 中年法医，经验丰富，负责现场勘查和死因鉴定，话语简洁
+    role: 龙套
+    relationships:
+    - 李明的同事
+  - name: 小张
+    age: 青年
+    gender: 男
+    occupation: 技术员
+    personality: 专业、细致
+    description: 青年技术员，负责DNA比对和技术分析，工作认真
+    role: 龙套
+    relationships:
+    - 李明的同事
+  acts:
+  - act_number: 1
+    title: 第1幕
+    scenes:
+    - scene_number: 1
+      source_chapter: 第一章 暴雨之夜
+      location: 刑警队办公室
+      interior_exterior: 内景
+      time: 夜，暴雨
+      time_note: ''
+      setting: 舞台左侧是窗户，窗外暴雨如注，闪电不时照亮夜空。窗前有一张办公桌，桌上散落着文件、烟灰缸。右侧有一扇门。灯光偏暗，营造压抑氛围。
+      characters_present:
+      - 李明
+      - 王刚
+      events:
+      - type: action
+        actions:
+        - 李明站在窗前，手里夹着一支烟，烟已经烧到滤嘴，目光凝视窗外
+      - type: action
+        actions:
+        - 王刚推门而入，手里拿着一沓照片，脸色凝重
+      - type: dialogue
+        character: 王刚
+        line: 老李，现场照片出来了。
+        parenthetical: 语气低沉
+      - type: action
+        actions:
+        - 李明转过身，掐灭烟头，接过照片
+      - type: action
+        actions:
+        - 李明低头看第一张照片，眉头紧皱
+      - type: dialogue
+        character: 李明
+        line: 死者是谁？
+        parenthetical: 语气沉稳
+      - type: dialogue
+        character: 王刚
+        line: 陈雨薇，28岁，自由撰稿人。
+        parenthetical: 翻开笔记本
+      - type: dialogue
+        character: 王刚
+        line: 邻居晚上八点左右听到争吵声，十点报警说闻到异味。
+        parenthetical: 抬头看向李明
+      - type: dialogue
+        character: 李明
+        line: 争吵？听清内容了没有？
+        parenthetical: 放下照片，目光锐利
+      - type: dialogue
+        character: 王刚
+        line: 邻居说像是一男一女在吵，但隔音不好，听不清具体。
+        parenthetical: 摇头
+      - type: action
+        actions:
+        - 李明继续翻看照片，目光停留在其中一张上
+      - type: dialogue
+        character: 李明
+        line: 这块表……
+        parenthetical: 指着照片中的手表，语气若有所思
+      - type: dialogue
+        character: 王刚
+        line: 对，我也注意到了。一个自由撰稿人，戴着几十万的百达翡丽。这案子不简单。
+        parenthetical: 点头
+      - type: action
+        actions:
+        - 李明将照片放在桌上，拿起外套
+      - type: dialogue
+        character: 李明
+        line: 走，去现场。
+        parenthetical: 语气果断
+      - type: action
+        actions:
+        - 李明快步走向门口，王刚紧随其后
+      - type: action
+        actions:
+        - 窗外一道闪电划过，雷声轰鸣
+      generation_notes:
+      - 将原文中的心理描写转化为动作和对话，如李明看照片时的思考通过指表的动作和简短台词表现
+      - 环境描写转化为布景说明和动作提示，如暴雨和闪电通过窗外效果呈现
+    - scene_number: 2
+      source_chapter: 第二章 死者的秘密
+      location: 陈雨薇的公寓客厅
+      interior_exterior: 内景
+      time: 夜晚
+      time_note: ''
+      setting: 精致装修的客厅，墙上挂着几幅价值不菲的油画。中央一张茶几，上面放着两杯红酒。舞台灯光偏冷，营造紧张氛围。
+      characters_present:
+      - 李明
+      - 王刚
+      - 老周
+      events:
+      - type: action
+        actions:
+        - 李明和王刚走进客厅。法医老周正站在茶几旁，摘下手套。
+      - type: dialogue
+        character: 老周
+        line: 死亡时间大约在晚上七点到九点之间。
+        parenthetical: 专业、平静地
+      - type: dialogue
+        character: 老周
+        line: 致命伤是颈部的一刀，凶器应该是一把锋利的刀具，但现场没找到凶器。
+        parenthetical: 补充道
+      - type: action
+        actions:
+        - 李明环顾四周，目光停留在茶几上的两杯红酒上。
+      - type: dialogue
+        character: 李明
+        line: 她当晚有客人。
+        parenthetical: 笃定地
+      - type: action
+        actions:
+        - 李明转身走向书房方向。
+      generation_notes: []
+  - act_number: 2
+    title: 第2幕
+    scenes:
+    - scene_number: 1
+      source_chapter: 第二章 死者的秘密
+      location: 陈雨薇的公寓书房
+      interior_exterior: 内景
+      time: 夜晚
+      time_note: ''
+      setting: 书房内，书架上整齐排列着各类文学作品。写字台上放着一台打开的笔记本电脑。灯光从台灯投射，营造专注氛围。
+      characters_present:
+      - 李明
+      - 王刚
+      events:
+      - type: action
+        actions:
+        - 李明走进书房，王刚紧随其后。李明戴上手套，轻轻碰了一下笔记本电脑的触控板，屏幕亮起。
+      - type: action
+        actions:
+        - 李明快速扫视屏幕上的文档，标题显示《暗流》。他皱起眉头。
+      - type: dialogue
+        character: 李明
+        line: 王刚，你过来看看这个。
+        parenthetical: 压低声音
+      - type: action
+        actions:
+        - 王刚凑到电脑前，仔细阅读屏幕内容，脸色逐渐凝重。
+      - type: dialogue
+        character: 王刚
+        line: 这些人……要是她写的是真的，随便哪一个都有动机。
+        parenthetical: 低声，带着惊讶
+      - type: action
+        actions:
+        - 李明拿出手机，对准屏幕拍照。
+      - type: dialogue
+        character: 李明
+        line: 把电脑带回去，让技术科做全面提取。还有那两个酒杯，做DNA比对。
+        parenthetical: 果断地
+      - type: action
+        actions:
+        - 李明站起身，走到窗前，望向窗外的夜色，陷入沉思。
+      generation_notes: []
+    - scene_number: 2
+      source_chapter: 第三章 嫌疑人浮现
+      location: 刑警队技术科
+      interior_exterior: 内景
+      time: 上午
+      time_note: ''
+      setting: 白色日光灯照亮的技术科，桌上摆着DNA比对仪器和文件，墙上挂着各种技术图表。李明站在桌前，王刚在电脑旁操作。小张穿着白大褂，手持报告单。
+      characters_present:
+      - 李明
+      - 王刚
+      - 小张
+      events:
+      - type: action
+        actions:
+        - 小张将一份报告递给李明，李明接过仔细查看。
+        - 王刚在电脑前快速敲击键盘。
+      - type: dialogue
+        character: 小张
+        line: 酒杯上提取到两组DNA，一组是死者的，另一组比对后发现属于一个叫方哲远的人。他有过一次醉驾记录，所以库里有他的信息。
+        parenthetical: 专业、严谨
+      - type: action
+        actions:
+        - 李明皱眉，看向王刚。
+        - 王刚在电脑上查询，屏幕光映在他脸上。
+      - type: dialogue
+        character: 王刚
+        line: 方哲远？城东方氏集团的二公子，今年32岁。
+        parenthetical: 抬头看向李明
+      - type: action
+        actions:
+        - 李明走到另一台电脑前，打开陈雨薇的文档，屏幕显示《暗流》的标题。
+        - 他快速翻页，指着屏幕。
+      - type: dialogue
+        character: 李明
+        line: 果然。方氏集团在《暗流》中被多次提到——涉及地产项目中的行贿和骗贷。
+        parenthetical: 语气沉稳
+      - type: action
+        actions:
+        - 李明合上电脑，拿起外套。
+      - type: dialogue
+        character: 李明
+        line: 走，去找方哲远。
+        parenthetical: 果断
+      generation_notes: []
+  - act_number: 3
+    title: 第3幕
+    scenes:
+    - scene_number: 1
+      source_chapter: 第三章 嫌疑人浮现
+      location: 方氏集团大厦顶层·方哲远办公室
+      interior_exterior: 内景
+      time: 上午
+      time_note: ''
+      setting: 豪华现代办公室，落地窗外是城市天际线。办公桌后是宽大的皮椅，墙上挂着抽象画。李明和王刚站在桌前，方哲远坐在皮椅上，神情镇定但手指微敲桌面。
+      characters_present:
+      - 李明
+      - 王刚
+      - 方哲远
+      events:
+      - type: action
+        actions:
+        - 李明和王刚走进办公室，方哲远看到他们，微微一愣，随即恢复镇定。
+        - 方哲远靠在皮椅上，双手交叉放在胸前。
+      - type: dialogue
+        character: 李明
+        line: 陈雨薇你认识吗？
+        parenthetical: 直视方哲远眼睛
+      - type: dialogue
+        character: 方哲远
+        line: 陈雨薇？我认识她，她是个作家。我们偶尔会见面聊天。
+        parenthetical: 轻松地笑了一下
+      - type: dialogue
+        character: 李明
+        line: 前天晚上你在哪里？
+        parenthetical: 语气平静但紧迫
+      - type: dialogue
+        character: 方哲远
+        line: 前天晚上？我在家，我妻子可以作证。
+        parenthetical: 微笑
+      - type: dialogue
+        character: 王刚
+        line: 我们在死者公寓发现了你的DNA。
+        parenthetical: 冷冷地
+      - type: action
+        actions:
+        - 方哲远的笑容僵了一瞬，手指在桌面上轻敲一下，随即调整表情。
+      - type: dialogue
+        character: 方哲远
+        line: 我上周去过她家一次，喝了杯酒聊了聊天。有什么问题吗？
+        parenthetical: 语气稍显生硬
+      - type: dialogue
+        character: 李明
+        line: 她在写一本关于你们方氏集团的书，你知道吗？
+        parenthetical: 向前一步
+      - type: action
+        actions:
+        - 方哲远沉默，手指停止敲击，目光闪烁。五秒钟的寂静后，他深吸一口气。
+      - type: dialogue
+        character: 方哲远
+        line: 我不知道你在说什么。如果没有别的事，请让我的律师在场再继续这个对话。
+        parenthetical: 语气冰冷
+      - type: action
+        actions:
+        - 李明和王刚对视一眼，李明点头示意，两人转身离开。
+      generation_notes:
+      - 将原文中'五秒钟'的沉默转化为具体的动作和舞台节奏
+    - scene_number: 2
+      source_chapter: 第三章 嫌疑人浮现
+      location: 方氏集团大厦外
+      interior_exterior: 外景
+      time: 上午
+      time_note: ''
+      setting: 阳光明媚，方氏大厦的玻璃幕墙闪闪发光。李明和王刚走出大厦大门，站在台阶上，李明抬头望向大楼。
+      characters_present:
+      - 李明
+      - 王刚
+      events:
+      - type: action
+        actions:
+        - 王刚停下脚步，转向李明。
+        - 李明仰头看着大厦的玻璃幕墙，目光凝重。
+      - type: dialogue
+        character: 王刚
+        line: 你觉得是他吗？
+        parenthetical: 直率地问
+      - type: action
+        actions:
+        - 李明低头看手里的笔记，缓缓摇头。
+      - type: dialogue
+        character: 李明
+        line: 他有动机，有时间上的嫌疑。但一个杀了人的人，不会这么镇定地提到自己去过死者家。这里面还有别的东西。
+        parenthetical: 沉思着
+      - type: action
+        actions:
+        - 李明再次抬头，望向大厦。
+      - type: dialogue
+        character: 李明
+        line: 我们需要找到那份《暗流》里提到的其他人。
+        parenthetical: 语气坚定
+      generation_notes: []
